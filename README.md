@@ -2,20 +2,36 @@
 
 Ders çalışma sitesi: **https://fwkn1806.github.io/fizik2-1dersler/**
 
+İki ders var: **Elektronik I** ve **Diferansiyel Denklemler**.
+
 ## Sayfalar
 
-- **Giriş** (`index.html`): "fizik" kelimesinin iki noktası kaçıp çift sarkaç olur. Yakalayıp yerine koyunca Elektronik I açılır. Alttaki dalga boyu ayarı bütün sitenin rengini değiştirir.
-- **Elektronik I girişi** (`elektronik/index.html`): "elektronik" kelimesindeki i'nin noktası bir LED'dir. 9 V pille doğru direnci takınca yanar, yanlış dirençle patlar. LED'in rengi giriş sayfasındaki dalga boyundan gelir.
-- **Elektronik I dersi** (`elektronik/ders/index.html`): 10 haftalık konu anlatımı, simülasyonlar, çözümlü örnekler, testler, hesaplayıcılar ve devre kurulan bir sandbox. Haftalar tek bir sinüs dalgasının üstünde duran ışıklardır, her haftanın konusunu anlatan hareketli bir sahnesi vardır.
-- **Oyna** (`elektronik/ders/#oyna`): dersle ilgili dört oyun. Arızalı elemanı ifade ve ölçümle bulduğun *Arıza dedektifi*, diyotlu devrelerde *Hangi lamba yanar?*, her gün yenilenen *Günün direnci* ve zaman sabitini yakaladığın *63 refleksi*. Devreler sandbox ile aynı çözücüyle hesaplanır.
+- **Ana sayfa** (`index.html`): "fizik" kelimesinin iki noktası kaçıp çift sarkaç olur. Bir noktayı yakalayıp soldaki ı'ya koyarsan Elektronik I, sağdakine koyarsan Diferansiyel Denklemler açılır. Alttaki dalga boyu ayarı bütün sitenin rengini değiştirir.
 
-İki girişi de uğraşmadan geçmek için sol alttaki çipe basmak yeter.
+### Elektronik I
 
-Her sayfa tek dosyadır, kurulum gerektirmez.
+- **Giriş** (`elektronik/`): "elektronik" kelimesindeki i'nin noktası bir LED'dir. 9 V pille doğru direnci takınca yanar, yanlış dirençle patlar.
+- **Ders** (`elektronik/ders/`): 10 haftalık konu anlatımı, simülasyonlar, çözümlü örnekler, testler, hesaplayıcılar ve devre kurulan bir sandbox.
+- **Oyna** (`elektronik/ders/#oyna`): *Arıza dedektifi*, *Hangi lamba yanar?*, *Günün direnci* ve *63 refleksi*. Devreler sandbox ile aynı çözücüyle hesaplanır.
+
+### Diferansiyel Denklemler
+
+- **Giriş** (`diferansiyel/`): Sayfanın her yeri bir denklemin yön alanıdır. İlk i'nin noktası başlangıç koşuludur, bıraktığın yükseklikten bir çözüm eğrisi akar. Öteki i'ye konarsa ders açılır.
+- **Ders** (`diferansiyel/ders/`): 18 konu. Her konuda anlatım, elle oynanan bir deney ve adım adım açılan örnekler var. 3.13'ün 11 alıştırması çözümlü.
+- **Alan** (`diferansiyel/ders/#alan`): Kendi denklemini yazarsın, yön alanı çizilir. Tıkladığın yerden geçen çözümü, eğri ailesini ve istediğin açıdaki yörüngeleri gösterir.
+- **Hesapla** (`diferansiyel/ders/#hesap`): İntegral çarpanı, sabit katsayılı denklem, Wronskian, Clairaut ve Lagrange. Hepsi adımlarını yazar.
+
+Girişleri uğraşmadan geçmek için sol alttaki düğmeye basmak yeter. Her sayfa tek dosyadır, kurulum gerektirmez.
 
 ## Bilmen gerekenler
 
-- Test ilerlemesi, oyun rekorları ve kaydedilen devreler yalnız kullandığın tarayıcıda saklanır. Devreleri başka cihaza **Proje > Devre kodunu kopyala** ile taşıyabilirsin.
+- İlerleme, oyun rekorları ve kaydedilen devreler yalnız kullandığın tarayıcıda saklanır. Devreleri başka cihaza **Proje > Devre kodunu kopyala** ile taşıyabilirsin.
 - Diyot, transistör ve op-amp modelleri basitleştirilmiştir (ders notlarındaki 0,7 V modeli). Gerçek devre tasarımı için kullanma.
 - LED bulmacasında iletim gerilimleri tipik değerlerdir (kırmızı 1,8 V, mavi 3,0 V), pilin iç direnci yok sayılır.
-- Giriş sayfasındaki sarkaç sürtünmesiz çift sarkaç denklemleriyle, RK4 yöntemiyle hesaplanır.
+- Ana sayfadaki sarkaç, sürtünmesiz çift sarkaç denklemleriyle ve RK4 yöntemiyle hesaplanır. Çözüm eğrileri de RK4 ile çizilir, tekil noktalarda dururlar.
+- Diferansiyel Denklemler dersi, Adil Mısır'ın *Diferansiyel Denklemler* kitabındaki konu sırasını izler. Kitabın metni ve şekilleri sitede yoktur, anlatım ve örnekler bu siteye aittir. Kitapta tutmayan sonuçlar ilgili konuda "Dikkat" notuyla, sayfa numarasıyla yazılıdır.
+- İntegral çarpanı hesaplayıcısı her denklemi çözemez. Çözemediğinde hangi kalıpları denediğini yazar.
+
+## Lisanslar
+
+Diferansiyel sayfalarındaki formül yazı tipi, IBM Plex Math'in yalnız gereken işaretleri içeren küçültülmüş hâlidir (© IBM Corp., SIL Open Font License 1.1). Başlık ve metin yazı tipleri Unbounded ve IBM Plex Sans, Google Fonts'tan gelir.
