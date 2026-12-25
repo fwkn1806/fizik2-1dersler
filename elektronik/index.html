@@ -15,7 +15,7 @@ const eski=()=>{if(/^#(hafta-\d+|sandbox|hesap|test|ana)$/.test(location.hash))l
 </script>
 <style>
 /* Karanlık oda: zemin mürekkep rengi. LED yanınca ışığın rengi odayı doldurur, yazılar koyulaşır */
-:root{--zemin:#5c8bff;--murekkep:#0a1446;--acik:#dfe8ff;--nokta:#ffd21f;--yazi:var(--acik);--ters:var(--murekkep);--dw:clamp(60px,8.6vw,124px);--ad:"Unbounded","Arial Black",sans-serif}
+:root{--zemin:#5c8bff;--murekkep:#0a1446;--acik:#dfe8ff;--nokta:#ffd21f;--yazi:var(--acik);--ters:var(--murekkep);--dw:clamp(60px,7.4vw,124px);--ad:"Unbounded","Arial Black",sans-serif}
 .yandi{--yazi:var(--murekkep);--ters:var(--acik)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
@@ -50,9 +50,10 @@ footer{align-items:flex-end}.git{display:flex;flex-wrap:wrap;gap:12px 14px;align
 .cip{position:relative;display:grid;gap:2px;margin:0 12px 0 10px;padding:11px 22px 12px 18px;min-height:64px;border-radius:4px;background:var(--yazi);color:var(--ters);text-decoration:none;transition:transform .12s,background .35s,color .35s}
 .cip::before,.cip::after{content:"";position:absolute;top:10px;bottom:10px;width:9px;background:repeating-linear-gradient(var(--yazi) 0 7px,transparent 7px 15px)}.cip::before{right:100%}.cip::after{left:100%}
 .cip b{font:600 19px/1.25 var(--ad)}.cip span{font-size:15px}@media(hover:hover){.cip:hover{transform:translateY(-3px)}}
-@media(max-width:1080px){footer{gap:16px}.tepsi{order:-1;width:100%;justify-content:space-between}}
+@media(max-width:1300px){footer{gap:16px}.tepsi{order:-1;width:100%;justify-content:space-between}}
 @media(max-width:820px){.soz{max-width:none;min-height:0}header{gap:8px 14px}.alet{width:100%;justify-content:space-between}.dugme{padding:0 13px}footer{gap:16px}.tepsi{order:-1;width:100%;justify-content:space-between}.git{width:100%;flex-wrap:nowrap;gap:10px}.cip{flex:1}.cip b{font-size:17px}}
 @media(max-width:640px){.soz{min-height:8.4em}#veri{font-size:16px}.alet{gap:4px}.kutu button{width:clamp(30px,8.8vw,38px)}.dir{font-size:15px}}
+@media(max-width:640px),(max-height:560px){.oyl{display:none}}
 @media(max-width:640px) and (max-height:700px){#sahne{padding-block:12px}footer{gap:10px}}
 @media(max-height:560px) and (min-width:641px){:root{--dw:72px}#sahne{padding:10px 20px}.yol{display:none}.soz{font-size:16px;min-height:0;max-width:36ch}#veri{font-size:15px;margin-top:3px}header{flex-wrap:nowrap}.alet{width:auto;flex-wrap:nowrap}footer{flex-wrap:nowrap;gap:14px}.tepsi{order:0;width:auto;gap:6px}.git{width:auto;flex-wrap:nowrap}.cip{min-height:52px;padding:6px 14px;margin-right:9px}.cip span{display:none}.cip b{align-self:center;font-size:16px}#pil{--ph:38px;--pw:104px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -65,7 +66,7 @@ footer{align-items:flex-end}.git{display:flex;flex-wrap:wrap;gap:12px 14px;align
 <div class="alet"><div class="kutu" role="group" aria-label="LED rengi"></div><button class="dugme" id="cevir" aria-pressed="false">Pili çevir</button></div>
 </header>
 <button id="pil" tabindex="-1" aria-hidden="true" title="Pili ters çevir"><i class="a">+</i><i class="v">9 V</i><i class="e">−</i></button>
-<footer><div class="git"><a class="cip" id="kapi" href="ders/"><b>Derse gir</b><span>10 hafta, test, hesaplayıcı</span></a><a class="dugme" id="hepsi" href="ders/" hidden>Haftalar</a><a class="dugme" href="ders/#sandbox">Sandbox</a></div>
+<footer><div class="git"><a class="cip" id="kapi" href="ders/"><b>Derse gir</b><span>10 hafta, test, hesaplayıcı</span></a><a class="dugme" id="hepsi" href="ders/" hidden>Haftalar</a><a class="dugme" href="ders/#sandbox">Sandbox</a><a class="dugme oyl" href="ders/#oyna">Oyna</a></div>
 <ul class="tepsi" aria-label="Dirençler"></ul></footer>
 </main>
 <script>
