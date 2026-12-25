@@ -2,46 +2,49 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fizik 2. sınıf, 1. dönem</title>
 <meta name="description" content="Harflerin noktaları kaçtı. Yakala, yerine koy, ders başlasın.">
-<meta name="theme-color" content="#ffb3cf">
+<meta name="theme-color" content="#5c8bff">
 <meta property="og:title" content="Fizik 2. sınıf, 1. dönem"><meta property="og:description" content="Harflerin noktaları kaçtı. Yakala, yerine koy, ders başlasın.">
 <meta property="og:image" content="https://fwkn1806.github.io/fizik2-1dersler/onizleme.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffb3cf'/%3E%3Crect x='11.5' y='13' width='9' height='15' fill='%2307301f'/%3E%3Ccircle cx='16' cy='7' r='4.6' fill='%23f5310b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235c8bff'/%3E%3Crect x='11.5' y='13' width='9' height='15' fill='%230a1446'/%3E%3Ccircle cx='16' cy='7' r='4.6' fill='%23ffd21f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&family=Unbounded:wght@600;900&display=swap">
 <link rel="prefetch" href="elektronik/">
 <script>
 // Site eskiden bu adresteydi: eski ders linkleri yeni yerine gitsin
-const eski=()=>{if(/^#(hafta-\d+|sandbox|hesap|test|ana)$/.test(location.hash))location.replace('elektronik/'+location.hash)};eski();addEventListener('hashchange',eski);
+const eski=()=>{if(/^#(hafta-\d+|sandbox|hesap|test|ana)$/.test(location.hash))location.replace('elektronik/ders/'+location.hash)};eski();addEventListener('hashchange',eski);
 </script>
 <style>
-/* Üç renk: pembe zemin, devre kartının yeşili, kaçan noktaların kırmızısı */
-:root{color-scheme:light;--pembe:#ffb3cf;--yesil:#07301f;--kirmizi:#f5310b;--altin:#c98f3a;--ad:"Unbounded","Arial Black",sans-serif}
+/* Üç renk: zemin, harfler, kaçan noktalar. Hepsi seçilen dalga boyundan gelir */
+:root{color-scheme:light;--zemin:#5c8bff;--murekkep:#0a1446;--nokta:#ffd21f;--ad:"Unbounded","Arial Black",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--pembe);color:var(--yesil);font:500 17px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden auto}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font:500 17px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden auto}
 button,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--yesil);outline-offset:3px}
+:focus-visible{outline:3px solid var(--murekkep);outline-offset:3px}
 #sahne{position:relative;height:100dvh;min-height:340px;display:grid;grid-template-rows:auto 1fr auto auto;padding:clamp(16px,2.6vw,34px);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#on{z-index:2}
 header,footer{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;pointer-events:none}
 header>*,footer>*{pointer-events:auto}
 header p{margin:0}.soz{pointer-events:none;max-width:25ch;font:600 clamp(18px,2vw,25px)/1.3 var(--ad);text-wrap:balance}.soz small{display:block;margin-bottom:8px;font:500 17px/1.3 "IBM Plex Sans",sans-serif}
 .alet{display:flex;flex-wrap:wrap;gap:8px;align-items:center;align-self:flex-start}
-.alet button{min-height:44px;padding:0 15px;border:2px solid var(--yesil);border-radius:22px;background:none;font-weight:600;cursor:pointer}
-.alet [aria-pressed=true]{background:var(--yesil);color:var(--pembe)}
-@media(hover:hover){.alet button:hover:not([aria-pressed=true]){background:#07301f1f}}
+.alet button{min-height:44px;padding:0 15px;border:2px solid var(--murekkep);border-radius:22px;background:none;font-weight:600;cursor:pointer}
+.alet [aria-pressed=true]{background:var(--murekkep);color:var(--zemin)}
+@media(hover:hover){.alet button:hover:not([aria-pressed=true]){background:color-mix(in srgb,var(--murekkep) 13%,transparent)}}
 h1{grid-row:3;position:relative;z-index:1;margin:0;font:900 min(30vw,46vh)/.8 var(--ad);letter-spacing:-.045em;white-space:nowrap;text-align:center;justify-self:center}
 h1 span{display:inline-block}h1 .son{letter-spacing:0}h1 #taban{width:0;height:0;vertical-align:baseline}
 footer{grid-row:4;align-items:center;padding-top:clamp(12px,2.2vh,24px)}
 /* Kapı: sitedeki çiplerin aynısı */
-.cip{position:relative;display:grid;gap:2px;margin-left:10px;padding:11px 22px 12px 18px;min-height:64px;border-radius:4px;background:#15181a;color:#f3f7ec;text-decoration:none;box-shadow:0 6px 0 -1px #07301f55;transition:transform .12s}
-.cip::before,.cip::after{content:"";position:absolute;top:10px;bottom:10px;width:9px;background:repeating-linear-gradient(var(--yesil) 0 7px,transparent 7px 15px)}.cip::before{right:100%}.cip::after{left:100%}
+.cip{position:relative;display:grid;gap:2px;margin-left:10px;padding:11px 22px 12px 18px;min-height:64px;border-radius:4px;background:#15181a;color:#f3f7ec;text-decoration:none;box-shadow:0 6px 0 -1px #0004;transition:transform .12s}
+.cip::before,.cip::after{content:"";position:absolute;top:10px;bottom:10px;width:9px;background:repeating-linear-gradient(var(--murekkep) 0 7px,transparent 7px 15px)}.cip::before{right:100%}.cip::after{left:100%}
 .cip b{font:600 19px/1.25 var(--ad)}.cip span{font-size:15px;color:#c3cbc4}@media(hover:hover){.cip:hover{transform:translateY(-3px)}}
-footer p{margin:0;max-width:46ch;font-size:16px}
-#perde{position:fixed;inset:0;z-index:9;background:var(--yesil);clip-path:circle(0 at 50% 50%);visibility:hidden}
+.isik{display:grid;gap:6px;width:min(360px,100%);font-size:16px}.isik span{display:flex;justify-content:space-between;gap:12px}.isik output{font-weight:600;font-variant-numeric:tabular-nums}
+.isik input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:none}
+.isik input::-webkit-slider-runnable-track{height:18px;border-radius:9px;border:2px solid var(--murekkep);background:var(--tayf)}.isik input::-moz-range-track{height:14px;border-radius:9px;border:2px solid var(--murekkep);background:var(--tayf)}
+.isik input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:36px;margin-top:-11px;border-radius:5px;background:var(--murekkep);border:0}.isik input::-moz-range-thumb{width:16px;height:36px;border-radius:5px;background:var(--murekkep);border:0}
+#perde{position:fixed;inset:0;z-index:9;background:var(--murekkep);clip-path:circle(0 at 50% 50%);visibility:hidden}
 #perde.ac{visibility:visible;clip-path:circle(150vmax at var(--x) var(--y));transition:clip-path .75s cubic-bezier(.6,0,.8,.4)}
-@media(max-width:640px){.soz{max-width:none}header{gap:12px}.alet button{padding:0 13px}footer p{display:none}.cip{flex:1;margin-inline:10px}}
-@media(max-height:560px){#sahne{padding:12px 20px}.soz small{display:none}.soz{font-size:16px;max-width:24ch}footer{padding-top:8px}footer p{display:none}header{flex-wrap:nowrap}.alet{flex-wrap:nowrap}.cip{min-height:54px;padding-block:7px 8px}}@media(max-height:345px){#sahne{touch-action:pan-y}}
+@media(max-width:640px){.soz{max-width:none}header{gap:12px}.alet button{padding:0 13px}.cip{flex:1;margin-inline:10px;min-width:200px}footer{gap:8px 20px}.isik{order:-1;width:100%}.isik input{height:38px}}
+@media(max-height:560px){#sahne{padding:12px 20px}.soz small{display:none}.soz{font-size:16px;max-width:24ch}footer{padding-top:8px}header{flex-wrap:nowrap}.alet{flex-wrap:nowrap}.cip{min-height:54px;padding-block:7px 8px}}@media(max-height:345px){#sahne{touch-action:pan-y}}
 @media(prefers-reduced-motion:reduce){.cip,#perde.ac{transition:none}}
 </style></head><body>
 <main id="sahne">
@@ -54,13 +57,24 @@ footer p{margin:0;max-width:46ch;font-size:16px}
 <h1 aria-label="Fizik"><span aria-hidden="true">f</span><span aria-hidden="true" class="i">ı</span><span aria-hidden="true">z</span><span aria-hidden="true" class="i">ı</span><span aria-hidden="true" class="son">k</span><span id="taban" aria-hidden="true"></span></h1>
 <canvas id="on" aria-hidden="true"></canvas>
 <footer><a class="cip" id="kapi" href="elektronik/"><b>Elektronik I</b><span id="kapi2">Uğraşamam, direkt gir</span></a>
-<p id="not">Noktalar şu an bir çift sarkaç. Başlangıcı kıl payı değişse bile bambaşka bir yol çizer.</p></footer>
+<label class="isik"><span>Işığın dalga boyu <output id="nmy">470 nm, mavi</output></span><input type="range" id="nm" min="400" max="680" step="5" value="470"></label></footer>
 </main>
 <div id="perde"></div>
 <script>
 const $=s=>document.querySelector(s),sahne=$('#sahne'),h1=$('h1'),az=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Kaldığın hafta: ders sayfası aynı adreste sakladığı için buradan okunabilir
-try{const n=+(JSON.parse(localStorage.getItem('elk1')||'{}').S||{})._last;if(Number.isInteger(n)&&n>0&&n<20){$('#kapi').href='elektronik/#hafta-'+n;$('#kapi2').textContent=n+'. haftadan devam et'}}catch(e){}
+try{const n=+(JSON.parse(localStorage.getItem('elk1')||'{}').S||{})._last;if(Number.isInteger(n)&&n>0&&n<20){$('#kapi').href='elektronik/ders/#hafta-'+n;$('#kapi2').textContent=n+'. haftadan devam et'}}catch(e){}
+
+// ---- Renk: dalga boyuna göre elle seçilmiş duraklar, araları OKLab'da karışır ----
+const TAYF=[[400,'#a98bff','#1f0f52','#ffe14a','mor'],[470,'#5c8bff','#0a1446','#ffd21f','mavi'],[500,'#3cc3cb','#06303a','#ff6a3c','camgöbeği'],[540,'#63c878','#0a3320','#fff6cf','yeşil'],[580,'#ffcf33','#2b1d05','#e5341d','sarı'],[610,'#ff9340','#3a1204','#fff3dc','turuncu'],[680,'#f2605a','#3a0410','#ffe27a','kırmızı']];
+const lab=h=>{const[r,g,b]=[1,3,5].map(i=>{const c=parseInt(h.slice(i,i+2),16)/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4}),l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);return[.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]};
+const rgb=([L,a,b])=>{const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;return[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(c=>Math.round(255*Math.max(0,Math.min(1,c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055))))};
+const ara=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t),yazR=c=>`rgb(${c})`;
+let RK={},IZR=[];
+function renk(nm,kaydet){let i=TAYF.findIndex(d=>d[0]>=nm);if(i<1)i=1;const a=TAYF[i-1],b=TAYF[i],t=(nm-a[0])/(b[0]-a[0]),[z,m,n]=[1,2,3].map(k=>ara(lab(a[k]),lab(b[k]),t)),k=document.documentElement.style;RK={z:yazR(rgb(z)),m:yazR(rgb(m)),n:yazR(rgb(n))};IZR=Array.from({length:33},(_,j)=>yazR(rgb(ara(z,n,j/32))));
+ k.setProperty('--zemin',RK.z);k.setProperty('--murekkep',RK.m);k.setProperty('--nokta',RK.n);$('meta[name=theme-color]').content=RK.z;const ad=(t<.5?a:b)[4],y=nm+' nm, '+ad;$('#nmy').textContent=y;$('#nm').value=nm;$('#nm').setAttribute('aria-valuetext',y);if(kaydet)try{localStorage.setItem('fizik-nm',nm)}catch(e){}}
+document.documentElement.style.setProperty('--tayf',`linear-gradient(90deg,${TAYF.map(d=>`${d[1]} ${(d[0]-400)/2.8}%`).join()})`);
+let nm0=470;try{const v=+localStorage.getItem('fizik-nm');if(v>=400&&v<=680)nm0=v}catch(e){}renk(nm0);$('#nm').oninput=e=>renk(+e.target.value,1);
 
 // ---- Ölçüler ----
 let W=0,H=0,L=100,r=20,rs=20,px=0,py=0,taban=0,yuva=[];
@@ -99,7 +113,7 @@ function sifirla(){
 const bosYuva=()=>[0,1].filter(k=>!N.some(n=>n.hal=='ev'&&n.ev==k));
 function yerlestir(n,k){n.hal='ev';n.ev=k;n.z=1;n.vx=n.vy=0;const kalan=N.find(m=>m.hal!='ev');
  if(!kalan)return tamam(n);de(kalan.hal=='sarkac'?'Biri tamam. Kalan tek sarkaç artık düzenli sallanıyor, onu yakalamak kolay.':'Biri tamam, biri kaldı.')}
-function tamam(n){if(bitti)return;bitti=true;de('Oldu. Elektronik I açılıyor…');const git=()=>{location.href=$('#kapi').href};if(az)return setTimeout(git,500);
+function tamam(n){if(bitti)return;bitti=true;de('Oldu. Elektronik I açılıyor…');const git=()=>{location.href='elektronik/'};if(az)return setTimeout(git,500);
  const p=$('#perde'),k=sahne.getBoundingClientRect();p.style.setProperty('--x',yuva[n.ev].x+k.left+'px');p.style.setProperty('--y',yuva[n.ev].y+k.top+'px');p.style.clipPath=`circle(0 at ${yuva[n.ev].x}px ${yuva[n.ev].y}px)`;setTimeout(()=>{p.style.clipPath='';p.className='ac';setTimeout(git,720)},620)}
 // Çubuk kopunca: alttaki alınırsa üstteki basit sarkaç olur, üstteki alınırsa alttaki uçar
 function kopar(i){if(N[0].hal=='sarkac'&&N[1].hal=='sarkac'&&i==0){const v=hiz(1);Object.assign(N[1],{hal:'serbest',vx:v.x,vy:v.y})}}
@@ -114,18 +128,18 @@ function adim(h){
 }
 // ---- Çizim ----
 function ciz(h){
- iz.clearRect(0,0,W,H);iz.lineCap='round';for(let i=1;i<izler.length;i++){const a=izler[i-1],b=izler[i],k=1-(t-b[2])/9;if(k<=0||b[2]-a[2]>.1||a[3]!=b[3])continue;const c=Math.min(1,k*1.15);iz.strokeStyle=`rgb(${255-10*c|0},${179-130*c|0},${207-196*c|0})`;iz.lineWidth=1+k*rs*.22;iz.beginPath();iz.moveTo(a[0],a[1]);iz.lineTo(b[0],b[1]);iz.stroke()}
- on.clearRect(0,0,W,H);const a=N[0].hal=='sarkac',b=N[1].hal=='sarkac';on.strokeStyle='#07301f';on.lineWidth=Math.max(3,rs*.13);on.lineCap='round';
+ iz.clearRect(0,0,W,H);iz.lineCap='round';for(let i=1;i<izler.length;i++){const a=izler[i-1],b=izler[i],k=1-(t-b[2])/9;if(k<=0||b[2]-a[2]>.1||a[3]!=b[3])continue;iz.strokeStyle=IZR[Math.round(Math.min(1,k*1.1)*32)];iz.lineWidth=1+k*rs*.22;iz.beginPath();iz.moveTo(a[0],a[1]);iz.lineTo(b[0],b[1]);iz.stroke()}
+ on.clearRect(0,0,W,H);const a=N[0].hal=='sarkac',b=N[1].hal=='sarkac';on.strokeStyle=RK.m;on.lineWidth=Math.max(3,rs*.13);on.lineCap='round';
  if(a){on.beginPath();on.moveTo(px,py);on.lineTo(N[0].x,N[0].y);if(b)on.lineTo(N[1].x,N[1].y);on.stroke()}
- on.fillStyle='#07301f';on.beginPath();on.arc(px,py,Math.max(7,rs*.26),0,7);on.fill();on.fillStyle='#c98f3a';on.beginPath();on.arc(px,py,Math.max(3,rs*.11),0,7);on.fill();
+ on.fillStyle=RK.m;on.beginPath();on.arc(px,py,Math.max(7,rs*.26),0,7);on.fill();on.fillStyle=RK.n;on.beginPath();on.arc(px,py,Math.max(3,rs*.11),0,7);on.fill();
  if(el||N.some(n=>n.hal=='serbest')){on.setLineDash([6,7]);on.lineWidth=2.5;for(const k of bosYuva()){on.beginPath();on.arc(yuva[k].x,yuva[k].y,r,0,7);on.stroke()}on.setLineDash([])}
  for(const n of N){if(n.hal=='ev'){const y=yuva[n.ev];n.x+=(y.x-n.x)*Math.min(1,h*22);n.y+=(y.y-n.y)*Math.min(1,h*22);n.b+=(r-n.b)*Math.min(1,h*16);n.z=Math.max(0,n.z-h*2.2)}
-  const e=n.z>0?Math.sin(n.z*16)*n.z*.22:0;on.fillStyle='#f5310b';on.beginPath();on.ellipse(n.x,n.y,Math.max(1,n.b*(1+e)),Math.max(1,n.b*(1-e)),0,0,7);on.fill();if(n.hal=='elde'){on.strokeStyle='#07301f';on.lineWidth=3;on.stroke()}}
+  const e=n.z>0?Math.sin(n.z*16)*n.z*.22:0;on.fillStyle=RK.n;on.beginPath();on.ellipse(n.x,n.y,Math.max(1,n.b*(1+e)),Math.max(1,n.b*(1-e)),0,0,7);on.fill();if(n.hal=='elde'){on.strokeStyle=RK.m;on.lineWidth=3;on.stroke()}}
 }
 // ---- Yakala, sürükle, fırlat ----
 const nokta=e=>{const k=sahne.getBoundingClientRect();return{x:e.clientX-k.left,y:e.clientY-k.top}};
 const vur=(p,tol)=>N.map((n,i)=>[Math.hypot(n.x-p.x,n.y-p.y)-n.b,i]).filter(([d,i])=>d<tol&&(N[i].hal=='sarkac'||N[i].hal=='serbest')).sort((a,b)=>a[0]-b[0])[0];
-sahne.addEventListener('pointerdown',e=>{if(bitti||e.button||e.target.closest('a,button'))return;const p=nokta(e),v=vur(p,e.pointerType=='mouse'?20:30);if(!v)return;e.preventDefault();sahne.setPointerCapture(e.pointerId);const n=N[v[1]];kopar(v[1]);n.hal='elde';if($('#bas').hidden)$('#bas').hidden=false;el={n,id:e.pointerId,dx:n.x-p.x,dy:n.y-p.y,iz:[[p.x,p.y,e.timeStamp]]};de('Yakaladın. Şimdi bir ı harfinin tepesine bırak.')});
+sahne.addEventListener('pointerdown',e=>{if(bitti||e.button||e.target.closest('a,button,label'))return;const p=nokta(e),v=vur(p,e.pointerType=='mouse'?20:30);if(!v)return;e.preventDefault();sahne.setPointerCapture(e.pointerId);const n=N[v[1]];kopar(v[1]);n.hal='elde';if($('#bas').hidden)$('#bas').hidden=false;el={n,id:e.pointerId,dx:n.x-p.x,dy:n.y-p.y,iz:[[p.x,p.y,e.timeStamp]]};de('Yakaladın. Şimdi bir ı harfinin tepesine bırak.')});
 sahne.addEventListener('pointermove',e=>{const p=nokta(e);if(!el||e.pointerId!=el.id){sahne.style.cursor=!el&&vur(p,20)?'grab':'';return}sahne.style.cursor='grabbing';el.dx*=.8;el.dy*=.8;el.n.x=p.x+el.dx;el.n.y=p.y+el.dy;el.iz.push([p.x,p.y,e.timeStamp]);if(el.iz.length>12)el.iz.shift()});
 const birak=e=>{if(!el||e.pointerId!=el.id)return;const n=el.n,Y=el.iz,z=Y[Y.length-1],o=Y.find(q=>z[2]-q[2]<90)||z,dt=(z[2]-o[2])/1000,bek=e.timeStamp-z[2]>80;el=null;sahne.style.cursor='';const k=bosYuva().map(k=>[Math.hypot(n.x-yuva[k].x,n.y-yuva[k].y),k]).sort((a,b)=>a[0]-b[0])[0];if(k&&k[0]<Math.max(r*2,46))return yerlestir(n,k[1]);const c=v=>Math.max(-4200,Math.min(4200,v));Object.assign(n,{hal:'serbest',vx:dt>.008&&!bek?c((z[0]-o[0])/dt):0,vy:dt>.008&&!bek?c((z[1]-o[1])/dt):0});de('Kaçırdın. Kesikli halkaya bırak ya da fırlat.')};
 sahne.addEventListener('pointerup',birak);sahne.addEventListener('pointercancel',birak);
