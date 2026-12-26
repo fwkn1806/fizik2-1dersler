@@ -94,8 +94,8 @@ const ITEK=/^[+\-−±∓]$/,ILI=/^[=≠<>≤≥≈≡→⇒⇔∈]$/;
 let T,i,blok;
 const oku=s=>s.match(/\\[a-zA-Z]+|\\[^a-zA-Z]|\d+(?:[,.]\d+)?|'+|\s+|[^\s]/gu)||[];
 const atla=()=>{while(T[i]&&/^\s+$/.test(T[i]))i++};
-// {…} içi ya da tek simge
-const grup=()=>{atla();if(T[i]=='{'){i++;const h=dizi('}');i++;return mr(h)}const a=[];atom(a);return a.length==1?a[0].h:mr(a.map(x=>x.h).join(''))};
+// {…} içi ya da tek simge (TeX’teki gibi: ^12x yazınca üs yalnız 1)
+const grup=()=>{atla();if(/^\d\d/.test(T[i]||''))T.splice(i,1,T[i][0],T[i].slice(1));if(T[i]=='{'){i++;const h=dizi('}');i++;return mr(h)}const a=[];atom(a);return a.length==1?a[0].h:mr(a.map(x=>x.h).join(''))};
 const ham=()=>{atla();i++;let s='',d=1;for(;i<T.length;i++){if(T[i]=='{')d++;if(T[i]=='}'&&!--d)break;s+=T[i]}i++;return s};
 const son=a=>a[a.length-1],koy=(a,h,t)=>a.push({h,t});
 const ortam=ad=>{const R=[];let S=[];for(;;){S.push(dizi('&','\\\\','\\end'));const t=T[i++];if(t=='&')continue;R.push(S);S=[];if(t=='\\end'||t==null){ham();break}}
@@ -114,8 +114,8 @@ function atom(a){const t=T[i++];if(t==null)return;const p=son(a);
   if(BO[k]!=null)return koy(a,bos(BO[k]),'b');
   if(k=='frac'||k=='dfrac'){const x=grup(),y=grup();return koy(a,`<mfrac${k=='dfrac'?' displaystyle="true"':''}>${x}${y}</mfrac>`,'o')}
   if(k=='d'||k=='p'){const x=grup(),y=grup(),D=k=='d'?'<mi>d</mi>':'<mi>∂</mi>';return koy(a,`<mfrac>${mr(D+x)}${mr(D+y)}</mfrac>`,'o')}
-  if(k=='sqrt'){atla();if(T[i]=='['){i++;const n=dizi(']');i++;return koy(a,`<mroot>${grup()}${mr(n)}</mroot>`,'o')}return koy(a,`<msqrt>${grup()}</msqrt>`,'o')}
-  if(k=='text')return koy(a,`<mtext>${e(ham())}</mtext>`,'o');
+  if(k=='sqrt'){atla();if(T[i]=='['){i++;const n=dizi(']');i++;return koy(a,`<mroot>${grup()}${mr(n)}</mroot>`,'o')}const g=grup();return koy(a,`<msqrt>${/<m(sup|sub|subsup|frac|sqrt|root|table|over|under|underover|padded)\b/.test(g)?g:`<mpadded height="0.74em" depth="0.16em">${g}</mpadded>`}</msqrt>`,'o')}
+  if(k=='text')return koy(a,`<mtext>${e(ham()).replace(/^ +| +$/g,'\u00a0')}</mtext>`,'o');
   if(k=='b')return koy(a,grup().replace('<mrow>','<mrow class="vr">').replace(/^<(?!mrow)(.*)$/,'<mrow class="vr"><$1</mrow>'),'o');
   if(k=='sil')return koy(a,`<mrow class="sil">${grup()}</mrow>`,'o');
   if(k=='mathbb'){const s=ham();return koy(a,`<mi>${{R:'ℝ',C:'ℂ',N:'ℕ'}[s]}</mi>`,'o')}
@@ -151,9 +151,14 @@ function dizi(...d){const a=[];while(i<T.length){atla();if(T[i]==null||d.include
  return a.map(x=>x.h).join('')}
 const on={},cevir=(s,b)=>{const k=(b?'$':'')+s;if(on[k])return on[k];T=oku(s);i=0;blok=b;const h=dizi();return on[k]=`<math${b?' display="block"':''}>${h}</math>`};
 // Metindeki $…$ parçaları. Ardındaki noktalama satır başına düşmesin diye birlikte tutulur
-const metin=s=>s.replace(/\$\$([^$]+)\$\$/g,(_,m)=>`<span class="fm">${cevir(m,1)}</span>`).replace(/(\(?)\$([^$]+)\$([.,;:!?)’'][^\s<$]*)?/g,(_,a,m,z='')=>a||z?`<span class="nb">${a}${cevir(m)}${z}</span>`:cevir(m));
-return{cevir,metin}})();
-const m_=s=>MAT.cevir(s),M_=s=>MAT.cevir(s,1),mt=s=>MAT.metin(s);
+// Yan yana yazılmış formülleri (\quad ile ayrılan) ayrı ayrı diz ki dar ekranda alt satıra geçebilsin
+const parca=s=>{const P=[];let d=0,o=0;for(let i=0;i<s.length;i++){const c=s[i];if(c=='{')d++;else if(c=='}')d--;else if(c=='\\'){const m=/^\\([a-zA-Z]+)/.exec(s.slice(i));if(!m){if(!d&&s.startsWith('\\;\\;',i)){P.push(s.slice(o,i));o=i+4;i+=3}else i++;continue}const k=m[1];if(k=='begin'||k=='left')d++;else if(k=='end'||k=='right')d--;else if(!d&&(k=='quad'||k=='qquad')){P.push(s.slice(o,i));o=i+m[0].length}i+=m[0].length-1}}P.push(s.slice(o));return P.map(x=>x.trim()).filter(Boolean)};
+// Uzun formülü eşittirin (çok uzunsa artı ve eksinin) önünden bölünebilir yap. Geniş ekranda bölünmez, dar ekranda alt satıra iner
+const kirik=s=>{const uz=s.length>74,P=[];let d=0,o=0,on='=';for(let i=0;i<s.length;i++){const c=s[i];if(c==' ')continue;if('{(['.includes(c))d++;else if('})]'.includes(c))d--;else if(c=='\\'){const m=/^\\([a-zA-Z]+)/.exec(s.slice(i));if(!m){i++;continue}const k=m[1];if(k=='begin')d++;else if(k=='end')d--;else if(k=='left'||k=='right'){if(k=='left')d++;else d--;i+=m[0].length;while(s[i]==' ')i++;if(s[i]=='\\')i++;on='x';continue}i+=m[0].length-1;on=/^(cdot|times|pm|mp|to|le|ge|ne|approx|Rightarrow)$/.test(k)?'=':'x';continue}else if(!d&&i>o&&(c=='='&&P.length+1||uz&&'+-'.includes(c)&&on!='=')){P.push(s.slice(o,i));o=i;on='=';continue}on='=+-<>,'.includes(c)?'=':'x'}P.push(s.slice(o));return P};
+const satir_=s=>parca(s).map(p=>{const L=kirik(p);return L.length<2?cevir(p,1):`<span class="krk">${L.map((x,i)=>{const h=cevir(x,1);return i&&'+-'.includes(x[0])?h.replace(/<mo[^>]*>([+−-])<\/mo>/,'<mo form="infix">$1</mo>'):h}).join('')}</span>`}).join('');
+const metin=s=>s.replace(/\$\$([^$]+)\$\$/g,(_,m)=>`<span class="fm">${satir_(m)}</span>`).replace(/(\(?)\$([^$]+)\$([.,;:!?)’'][^\s<$]*)?/g,(_,a,m,z='')=>a||z?`<span class="nb">${a}${cevir(m)}${z}</span>`:cevir(m));
+return{satir:satir_,cevir,metin}})();
+const m_=s=>MAT.cevir(s),M_=s=>MAT.cevir(s,1),Mq=s=>MAT.satir(s),mt=s=>MAT.metin(s);
 
 </script>
 <script>{

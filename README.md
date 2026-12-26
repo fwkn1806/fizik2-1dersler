@@ -2,11 +2,11 @@
 
 Ders çalışma sitesi: **https://fwkn1806.github.io/fizik2-1dersler/**
 
-İki ders var: **Elektronik I** ve **Diferansiyel Denklemler**.
+Üç ders var: **Elektronik I**, **Diferansiyel Denklemler** ve **Fizmat**.
 
 ## Sayfalar
 
-- **Ana sayfa** (`index.html`): "fizik" kelimesinin iki noktası kaçıp çift sarkaç olur. Bir noktayı yakalayıp soldaki ı'ya koyarsan Elektronik I, sağdakine koyarsan Diferansiyel Denklemler açılır. Alttaki dalga boyu ayarı bütün sitenin rengini değiştirir.
+- **Ana sayfa** (`index.html`): "fizik" kelimesinin iki noktası kaçıp çift sarkaç olur. Bir noktayı yakalayıp soldaki ı'ya koyarsan Elektronik I, z'nin üstüne koyarsan Fizmat, sağdaki ı'ya koyarsan Diferansiyel Denklemler açılır. Üstüne nokta konan z, fizikte z'nin zamana göre türevi demektir. Alttaki dalga boyu ayarı bütün sitenin rengini değiştirir.
 
 ### Elektronik I
 
@@ -21,6 +21,13 @@ Ders çalışma sitesi: **https://fwkn1806.github.io/fizik2-1dersler/**
 - **Alan** (`diferansiyel/ders/#alan`): Kendi denklemini yazarsın, yön alanı çizilir. Tıkladığın yerden geçen çözümü, eğri ailesini ve istediğin açıdaki yörüngeleri gösterir.
 - **Hesapla** (`diferansiyel/ders/#hesap`): İntegral çarpanı, sabit katsayılı denklem, Wronskian, Clairaut ve Lagrange. Hepsi adımlarını yazar.
 
+### Fizmat
+
+- **Giriş** (`fizmat/`): "fizmat" kelimesi bir matrisle çarpılmıştır. i'nin noktası matrisin ikinci sütunudur: çekince bütün kelime eğilir, ezilir ya da ters yüz olur. Birim matrise gelince ders açılır.
+- **Ders** (`fizmat/ders/`): Vektörlerden köşegenleştirmeye 7 hafta, 26 konu. Her konuda anlatım, elle oynanan bir deney, adım adım açılan örnekler ve videodaki yerine giden bağlantılar var.
+- **Düzlem** (`fizmat/ders/#duzlem`): Kompleks fonksiyon, vektör alanı ya da matris yazarsın, üstüne istediğini çizersin, düzlem bükülünce nereye gittiğini görürsün. Alanlarda çemberin dolanımını ve akısını hesaplar.
+- **Hesapla** (`fizmat/ders/#hesap`): Vektör, nabla, kompleks sayı, matris ve analitik fonksiyon. Hepsi adımlarını yazar.
+
 Girişleri uğraşmadan geçmek için sol alttaki düğmeye basmak yeter. Her sayfa tek dosyadır, kurulum gerektirmez.
 
 ## Bilmen gerekenler
@@ -30,8 +37,10 @@ Girişleri uğraşmadan geçmek için sol alttaki düğmeye basmak yeter. Her sa
 - LED bulmacasında iletim gerilimleri tipik değerlerdir (kırmızı 1,8 V, mavi 3,0 V), pilin iç direnci yok sayılır.
 - Ana sayfadaki sarkaç, sürtünmesiz çift sarkaç denklemleriyle ve RK4 yöntemiyle hesaplanır. Çözüm eğrileri de RK4 ile çizilir, tekil noktalarda dururlar.
 - Diferansiyel Denklemler dersi, Adil Mısır'ın *Diferansiyel Denklemler* kitabındaki konu sırasını izler. Kitabın metni ve şekilleri sitede yoktur, anlatım ve örnekler bu siteye aittir. Kitapta tutmayan sonuçlar ilgili konuda "Dikkat" notuyla, sayfa numarasıyla yazılıdır.
+- Fizmat dersinin sırası, Pamukkale Üniversitesi Fizik Bölümü'nün [FIZ 201 videolarının](https://www.youtube.com/playlist?list=PLtDGxeDFduqDwDC0sutsGT7O30ngrrFn9) ilk yedisini (Vektörler 1'den Matrisler 2'ye) izler. Slaytların metni ve şekilleri sitede yoktur, anlatım ve örnekler bu siteye aittir. Bu, dersin resmî sayfası değildir. Slaytlarda tutmayan yerler ilgili konuda "Dikkat" notuyla yazılıdır.
+- Fizmat'taki örneklerin sonuçları SymPy ile, matris ve nabla hesaplayıcıları NumPy ve SymPy ile karşılaştırılarak sınandı.
 - İntegral çarpanı hesaplayıcısı her denklemi çözemez. Çözemediğinde hangi kalıpları denediğini yazar.
 
 ## Lisanslar
 
-Diferansiyel sayfalarındaki formül yazı tipi, IBM Plex Math'in yalnız gereken işaretleri içeren küçültülmüş hâlidir (© IBM Corp., SIL Open Font License 1.1). Başlık ve metin yazı tipleri Unbounded ve IBM Plex Sans, Google Fonts'tan gelir.
+Diferansiyel ve Fizmat sayfalarındaki formül yazı tipi "Dif Mat", IBM Plex Math'in yalnız gereken işaretleri içeren, büyük kök işaretleri daraltılmış hâlidir (© IBM Corp., SIL Open Font License 1.1). Başlık ve metin yazı tipleri Unbounded ve IBM Plex Sans, Google Fonts'tan gelir.
