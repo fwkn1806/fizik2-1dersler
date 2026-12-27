@@ -3,6 +3,7 @@
 <title>Elektronik I çalışma sitesi</title>
 <meta name="claude:search" content="Elektronik I dersi için Türkçe çalışma sitesi. Hafta hafta konu anlatımı, her haftaya hareketli bir görsel, simülasyonlar, çözümlü örnekler, hesaplayıcılar, testler ve kendi devreni kurup çalıştırdığın, yakınlaştırmalı, gerilimi renkle gösteren ve osiloskoplu bir sandbox içerir. Sandbox’ta otomatik kontrol edilen 12 görev var. Oyna bölümünde dört oyun var: arıza dedektifi, hangi lamba yanar, günün direnci, 63 refleksi. Haftalar tek bir sinüs dalgasının üstünde duran ışıklardır, sayfanın rengi seçilen ışığın dalga boyundan gelir. Circuit simulator, circuit builder, electronics quiz.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@600;900&display=swap">
+<link rel="expect" href="#son" blocking="render">
 <script>
 // Renk: tek ayar ışığın dalga boyu (nm). Bütün sayfa renkleri ondan hesaplanır, okunaklılık her renkte korunur.
 (()=>{
@@ -26,6 +27,13 @@ css(nm){const h=this.hesap(nm),o=k=>Object.entries(h[k]).map(([a,c])=>a+':'+hex(
 ayarla(nm,kaydet){this.nm=nm;const h=this.hesap(nm);this.ad=h.ad;this.i=h.i;this.R={};for(const k of['isik','kara','isikli','bant'])for(const a in h[k])this.R[(k=='isik'?'':k+'.')+a.slice(2)]=hex(h[k][a]);let s=document.getElementById('renk');if(!s){s=document.createElement('style');s.id='renk';document.head.append(s)}s.textContent=this.css(nm);if(kaydet)try{localStorage.setItem('fizik-nm',nm)}catch(e){}},kon,lab,hex};
 let nm=470;try{const v=+localStorage.getItem('fizik-nm');if(v>=400&&v<=680)nm=v}catch(e){}Isik.ayarla(nm);
 })();
+
+// Sayfalar arasında geçiş: yeni sayfa, basılan yerden yayılan ışık gibi açılır (destekleyen tarayıcılarda)
+(()=>{const kok=document.documentElement;addEventListener('pointerdown',e=>{try{sessionStorage.setItem('gecis',[e.clientX/innerWidth,e.clientY/innerHeight,Date.now()])}catch(x){}},true);
+addEventListener('pageshow',e=>{if(e.persisted)kok.classList.remove('gecisli')});addEventListener('pageswap',e=>{if(e.viewTransition)kok.classList.add('gecisli')});
+addEventListener('pagereveal',e=>{const v=e.viewTransition;kok.classList.toggle('gecisli',!!v);if(!v)return;let g=[];try{g=(sessionStorage.getItem('gecis')||'').split(',').map(Number)}catch(x){}if(g.length!=3||Date.now()-g[2]>9e3)g=[.5,.5];
+const x=g[0]*innerWidth,y=g[1]*innerHeight,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),son=()=>kok.classList.remove('gecisli');v.finished.then(son,son);
+v.ready.then(()=>kok.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:760,easing:'cubic-bezier(.5,0,.15,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})})})();
 
 </script>
 <style>
@@ -75,7 +83,7 @@ nav{position:relative;z-index:9;height:var(--nh);color:var(--ink)}.nv{display:fl
 @supports(animation-timeline:scroll()){.knr{animation:kayd linear both;animation-timeline:scroll(root)}}@keyframes kayd{to{transform:translateX(-480px)}}
 footer{color:var(--mut);font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center;padding-block:34px 30px}footer p{margin:0;max-width:52ch}footer .isk{color:var(--ink)}
 /* Sayfa geçişi: yeni sayfa, basılan yerden yayılan ışık gibi açılır */
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.1,1)}
+@supports(view-transition-name:a){@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}}.gecisli *{view-transition-name:none!important}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.1,1)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Devre çizimleri: kalın, yuvarlak uçlu */
 .ck{color:var(--ink)}.ck .c{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.ck .bg{fill:var(--bg)}.ck text{fill:currentColor;font-size:12.5px;font-weight:600}.ck .f{fill:currentColor}
@@ -1372,4 +1380,4 @@ const boot=d=>{if(d&&d.S){S=d.S;A=d.A;X=d.X;if(d.TB)TB=d.TB;if(d.B)B={...B,...d.
 if(hot&&hot.snapshot)hot.snapshot(()=>({S,A,X,TB,B:sbData()}));
 hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
 
-}</script></body></html>
+}</script><i id="son" hidden></i></body></html>

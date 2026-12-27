@@ -6,6 +6,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1446'/%3E%3Cpath d='M5 8c5-2 9-1 11 1 2-2 6-3 11-1v16c-5-2-9-1-11 1-2-2-6-3-11-1z' fill='%235c8bff'/%3E%3Cpath d='M16 9v16' stroke='%230a1446' stroke-width='2'/%3E%3Ccircle cx='22' cy='15' r='3.4' fill='%23ffd21f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@600;900&display=swap">
+<link rel="expect" href="#son" blocking="render">
 <script>
 // Renk: tek ayar ışığın dalga boyu (nm). Bütün sayfa renkleri ondan hesaplanır, okunaklılık her renkte korunur.
 (()=>{
@@ -29,6 +30,13 @@ css(nm){const h=this.hesap(nm),o=k=>Object.entries(h[k]).map(([a,c])=>a+':'+hex(
 ayarla(nm,kaydet){this.nm=nm;const h=this.hesap(nm);this.ad=h.ad;this.i=h.i;this.R={};for(const k of['isik','kara','isikli','bant'])for(const a in h[k])this.R[(k=='isik'?'':k+'.')+a.slice(2)]=hex(h[k][a]);let s=document.getElementById('renk');if(!s){s=document.createElement('style');s.id='renk';document.head.append(s)}s.textContent=this.css(nm);if(kaydet)try{localStorage.setItem('fizik-nm',nm)}catch(e){}},kon,lab,hex};
 let nm=470;try{const v=+localStorage.getItem('fizik-nm');if(v>=400&&v<=680)nm=v}catch(e){}Isik.ayarla(nm);
 })();
+
+// Sayfalar arasında geçiş: yeni sayfa, basılan yerden yayılan ışık gibi açılır (destekleyen tarayıcılarda)
+(()=>{const kok=document.documentElement;addEventListener('pointerdown',e=>{try{sessionStorage.setItem('gecis',[e.clientX/innerWidth,e.clientY/innerHeight,Date.now()])}catch(x){}},true);
+addEventListener('pageshow',e=>{if(e.persisted)kok.classList.remove('gecisli')});addEventListener('pageswap',e=>{if(e.viewTransition)kok.classList.add('gecisli')});
+addEventListener('pagereveal',e=>{const v=e.viewTransition;kok.classList.toggle('gecisli',!!v);if(!v)return;let g=[];try{g=(sessionStorage.getItem('gecis')||'').split(',').map(Number)}catch(x){}if(g.length!=3||Date.now()-g[2]>9e3)g=[.5,.5];
+const x=g[0]*innerWidth,y=g[1]*innerHeight,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),son=()=>kok.classList.remove('gecisli');v.finished.then(son,son);
+v.ready.then(()=>kok.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:760,easing:'cubic-bezier(.5,0,.15,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})})})();
 
 </script>
 <style>
@@ -78,7 +86,7 @@ nav{position:relative;z-index:9;height:var(--nh);color:var(--ink)}.nv{display:fl
 @supports(animation-timeline:scroll()){.knr{animation:kayd linear both;animation-timeline:scroll(root)}}@keyframes kayd{to{transform:translateX(-480px)}}
 footer{color:var(--mut);font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center;padding-block:34px 30px}footer p{margin:0;max-width:52ch}footer .isk{color:var(--ink)}
 /* Sayfa geçişi: yeni sayfa, basılan yerden yayılan ışık gibi açılır */
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.1,1)}
+@supports(view-transition-name:a){@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}}.gecisli *{view-transition-name:none!important}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.1,1)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 table{border-collapse:collapse;width:100%;font-size:15.5px;margin:12px 0}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:2px solid var(--zone);vertical-align:top}th{color:var(--mut);font-weight:500}
 details{padding:4px 0}summary{cursor:pointer;min-height:46px;display:flex;align-items:center;gap:12px;font-weight:600;width:fit-content}summary::-webkit-details-marker{display:none}summary::before{content:"";width:9px;height:9px;margin-left:3px;border:solid currentColor;border-width:0 3px 3px 0;border-radius:1px;transform:rotate(-45deg);flex:none;transition:transform .2s}details[open]>summary::before{transform:rotate(45deg)}
@@ -2911,4 +2919,4 @@ $('#alt').innerHTML=`<p>Formüller ve açıklamalar bu sitedeki üç dersten. A�
 rota();document.fonts&&(document.fonts.ready.then(yenile),document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',yenile));
 
 
-}</script></body></html>
+}</script><i id="son" hidden></i></body></html>
